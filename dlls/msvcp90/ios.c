@@ -9695,6 +9695,33 @@ static inline basic_istream_wchar* basic_istream_wchar_from_basic_ios(basic_ios_
     return (basic_istream_wchar*)((char*)ptr-basic_istream_wchar_vbtable[1]);
 }
 
+#if _MSVCP_VER >= 110
+/* ??0?$basic_istream@DU?$char_traits@D@std@@@std@@IEAA@$$QEAV01@@Z */
+DEFINE_THISCALL_WRAPPER(basic_istream_char_move_assign, 8)
+basic_istream_char* __thiscall basic_istream_char_move_ctor(basic_istream_char *this, basic_istream_char *r, BOOL virt_init)
+{
+    TRACE("(%p %p %d)\n", this, r, virt_init);
+
+    if (this != r)
+    {
+        basic_istream_char_ctor(this, NULL, FALSE, virt_init);
+        basic_ios_char_swap(basic_istream_char_get_basic_ios(this), basic_istream_char_get_basic_ios(r));
+        basic_ios_char_clear(basic_istream_char_get_basic_ios(r), IOSTATE_badbit);
+    }
+    return this;
+}
+
+/* ??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$QEAV01@@Z */
+DEFINE_THISCALL_WRAPPER(basic_istream_char_move_assign, 8)
+basic_istream_char* __thiscall basic_istream_char_move_assign(basic_istream_char *this, basic_istream_char *r)
+{
+    TRACE("(%p %p)\n", this, r);
+
+    basic_istream_char_swap(this, r);
+    return this;
+}
+#endif
+
 /* ??0?$basic_istream@_WU?$char_traits@_W@std@@@std@@QAE@PAV?$basic_streambuf@_WU?$char_traits@_W@std@@@1@_N1@Z */
 /* ??0?$basic_istream@_WU?$char_traits@_W@std@@@std@@QEAA@PEAV?$basic_streambuf@_WU?$char_traits@_W@std@@@1@_N1@Z */
 DEFINE_THISCALL_WRAPPER(basic_istream_wchar_ctor_init, 20)
